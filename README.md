@@ -6,10 +6,10 @@ Este projeto apresenta uma análise dos padrões históricos de fraudes transaci
 
 Indicador | Base Histórica (2025) | Jan/2026 (Modelo — Limiar 0,30)
 ------------|---------------------|------------------------------
-Total de transações| 523.525 | 44.451
+**Total de transações**| 523.525 | 44.451
 **Fraudes reais** | 20.485 (3,9%) | sem rótulo
-Alertas do modelo (limiar 0,30) | — | 2.347 (5,3%)
-Fraude estimada (soma das probabilidades)| — | ~1.747 (3,9%)
+**Alertas do modelo** (limiar 0,30) | — | 2.347 (5,3%)
+**Fraude estimada** (soma das probabilidades)| — | ~1.747 (3,9%)
 
 ### Comparação Uniforme: Jan/2025 × Jan/2026
 
