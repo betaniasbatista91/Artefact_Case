@@ -1,3 +1,181 @@
+# Análise Caso de Alerta de Fraudes 2025 e Preditiva Janeiro de 2026
+## Projeto Case Artefact
+
+### Candidata: Betania Batista
+
+## Taxa de Fraude do Ano de 2025:
+
+<table>
+<tr>
+<th>Por Turno</th>
+<th>Status dos Dispositivos</th>
+<th>Regiões</th>
+<th>Categoria de Alerta</th>
+</tr>
+<tr>
+<td>
+
+
+Período | Taxa (%)
+--------|------
+Noite | 10,2    
+Tarde| 3,4
+Madrugada| 1,3
+Manhã| 0,7
+
+</td>
+<td>
+  
+Status| Taxa (%)
+------|---------
+Conhecidos| 2,1
+Novos| 12,9
+
+</td>
+<td>
+
+Região | Taxa (%)
+-------|---------
+Sudeste|4,92
+Sul|3,72
+Nordeste|2,59
+
+</td>
+<td>
+  
+Categoria|Taxa (%)
+:---------|----
+Baixo|3,9
+Médio|4,6
+Alto|0,3
+
+</td>
+</tr>
+</table>
+
+Tipo de estabelecimento | Taxa de fraude 2025 (%)
+-------------------------|-----------------------
+Combustível |7,5%
+Alimentos e Bebidas 6,6%
+Comércio Eletrônico|3,1%
+Varejo |2,5%
+Supermercado|2,4% 
+Farmácia|2,3%
+
+Resumo | Valor
+----------------------|---------
+Total de Transações do Ano-25 | 523,5 K
+Total de Alertas | 20,485 K
+Taxa Anual de Fraudes do Ano-25| 3,91%
+
+# INFORMAÇÕES DO MÊS DE JANEIRO DE 2025 
+### Para comparação com o mês de Janeiro de 2026:
+
+Resumo | Valor/Taxa
+-------|-----------
+Total de Transações | 44.5 K
+Total de Alertas de Fraude| 1.659 K
+Taxa de Fraude no mês| 3,73%
+
+
+## Apresentação considerando apenas os maiores percentuais
+
+<table>
+<tr>
+<th>Percentual por Turno</th>
+<th>Status dos Dispositivos</th>
+<th>Tipo de Estabelecimento</th>
+</tr>
+<tr>
+<td>
+
+
+Turno | Percentual
+--------|------
+Noite | 9,7% 
+Tarde| 3,4%
+
+</td>
+<td>
+  
+Status| Percentual
+------|---------
+Conhecidos| 12,6%
+Novos| 2,0%
+
+</td>
+<td>
+
+Tipo de Estabelecimento | Percentual
+-------|---------
+Combustível|7,2%
+Comida e Bebidas|6,6%
+
+</td>
+</tr>
+</table>
+
+Região | Percentual
+--------|------
+Sudeste | 4,6% 
+Sul| 3,7%
+Nordeste|2,4%
+
+# ANÁLISE PREDITIVA DO MÊS DE JANEIRO DE 2026
+
+Resumo | Valor/Taxa
+-------|-----------
+Total de Transações | 44.451 K
+Total de Alertas de Fraude| 1.241 K
+Taxa de Fraude no mês| 2,79%
+
+<table>
+<tr>
+<th>Percentual por Turno</th>
+<th>Status dos Dispositivos</th>
+<th>Tipo de Estabelecimento</th>
+</tr>
+<tr>
+<td>
+
+
+Turno | Percentual
+--------|------
+Noite | 7,1% 
+Tarde| 2,6%
+
+</td>
+<td>
+  
+Status| Percentual
+------|---------
+Conhecidos| 97,9%
+Novos| 2,1%
+
+</td>
+<td>
+
+Tipo de Estabelecimento | Percentual
+-------|---------
+Combustível| 6,0%
+Comida e Bebidas| 4,8%
+
+</td>
+</tr>
+</table>
+
+Região | Percentual
+--------|------
+Sudeste | 3,5% 
+Sul| 2,7%
+Nordeste|1,8%
+
+
+
+
+
+
+
 # Relatório Executivo: Detecção de Fraudes e Análise Preditiva (2025 – Jan/2026)
 
 
