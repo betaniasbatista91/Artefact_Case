@@ -134,13 +134,15 @@ A região Sudeste é puxada por **São Paulo** (**5,49%**) e **Rio de Janeiro** 
 
 Em vez de aplicar um bloqueio binário único sobre todos os **2.347 alertas** de janeiro/2026, propomos uma régua progressiva baseada em `proba_fraude` para aplicar fricção proporcional ao risco:
 
-|Faixa de Probabilidade (`proba_fraude`)|Transações Jan/2026|% da Base|Risco Médio|Ação Operacional|
+|Faixa de Probabilidade (`proba_fraude`)|Transações Jan/2026|% da Base|Probabilidade média|Ação Operacional|
 |-|:-:|:-:|:-:|-|
 |**Abaixo de `0,30`**|42.104|94,7%|1,1%|**Aprovação Direta** (sem atrito)|
 |**De `0,30` a `0,59`**|1.260|2,8%|39,6%|**Autenticação Leve** (OTP / token / push)|
 |**De `0,60` a `0,79`**|884|2,0%|70,9%|**Biometria / Revisão Analítica** (validação facial/biométrica)|
 |**`0,80` ou mais**|203|0,5%|83,8%|**Bloqueio Preventivo Imediato**|
 
+**Nota: a faixa** "Aprovação Direta" (abaixo de 0,30) tem risco baixo, mas não zero. Como o modelo encontra cerca de 67% das fraudes (recall 0,67), aproximadamente 1 em cada 3 fraudes reais ainda fica abaixo do limiar e seria aprovada. Por isso, mesmo nessa faixa, é recomendável manter o monitoramento de anomalias e recalibrar os limiares periodicamente.
+  
 ---
 
 ## 4\. Recomendações Estratégicas e Limitações
