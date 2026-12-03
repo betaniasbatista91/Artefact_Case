@@ -22,6 +22,8 @@ A fraude estimada para jan/2026 (≈3,9%) está em linha com 2025. O modelo esti
 |**Alertas do modelo**|2.287|2.352|
 |**Fraude estimada (soma das prob.)**|1.737|1.751|
 
+*Nota: os valores desta tabela vêm de um modelo treinado sem janeiro/2025, para que os dois meses sejam comparados de forma justa (ambos previstos por um modelo que não os viu). Por isso diferem levemente do resumo acima (2.347 alertas; ~1.747 fraudes estimadas), que usa o modelo final treinado com todo o ano de 2025 e é o que gera o arquivo classificado e o painel.*
+
 ----
 
 ## 2\. Principais Fatores de Risco e Achados Analíticos
