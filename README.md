@@ -132,9 +132,9 @@ A região Sudeste é puxada por **São Paulo** (**5,49%**) e **Rio de Janeiro** 
 
 #### Política de Decisão por Faixa de Probabilidade (`0,30` | `0,60` | `0,80`)
 
-Em vez de aplicar um bloqueio binário único sobre todos os **2.347 alertas** de janeiro/2026, propomos uma régua progressiva baseada em `prob_fraude` para aplicar fricção proporcional ao risco:
+Em vez de aplicar um bloqueio binário único sobre todos os **2.347 alertas** de janeiro/2026, propomos uma régua progressiva baseada em `proba_fraude` para aplicar fricção proporcional ao risco:
 
-|Faixa de Probabilidade (`probab_fraude`)|Transações Jan/2026|% da Base|Risco Médio|Ação Operacional|
+|Faixa de Probabilidade (`proba_fraude`)|Transações Jan/2026|% da Base|Risco Médio|Ação Operacional|
 |-|:-:|:-:|:-:|-|
 |**Abaixo de `0,30`**|42.104|94,7%|1,1%|**Aprovação Direta** (sem atrito)|
 |**De `0,30` a `0,59`**|1.260|2,8%|39,6%|**Autenticação Leve** (OTP / token / push)|
