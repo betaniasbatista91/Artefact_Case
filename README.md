@@ -22,7 +22,7 @@ A fraude estimada para jan/2026 (≈3,9%) está em linha com 2025. O modelo esti
 |**Alertas do modelo**|2.287|2.352|
 |**Fraude estimada (soma das prob.)**|1.737|1.751|
 
-\---
+----
 
 ## 2\. Principais Fatores de Risco e Achados Analíticos
 
@@ -38,7 +38,7 @@ A familiaridade do dispositivo é um dos sinais relevantes de risco, embora não
 |**New Device** (Dispositivo novo)|12,9%|17,9%|1.314|56,0%|
 |**Known Device** (Dispositivo conhecido)|2,1%|2,8%|1.033|44,0%|
 
-\---
+---
 
 ### B. Turno e Hora da Transação (*Shift* e *Hour*)
 
@@ -59,7 +59,7 @@ Dentro do turno *Night*, a fraude está concentrada em **22h–23h** (**63,3%** 
 |**12h–14h**|12,5%|21,7%|6,8%|
 |**9h–11h e 15h–19h**|33,3%|0 fraudes|0,0%|
 
-\---
+---
 
 ### C. Tipo de Estabelecimento (*Merchant Type*)
 
@@ -74,7 +74,7 @@ Dentro do turno *Night*, a fraude está concentrada em **22h–23h** (**63,3%** 
 |**Supermercado (*Supermarket*)**|2,4%|2,5%|
 |**Farmácia (*Pharmacy*)**|2,3%|3,0%|
 
-\---
+---
 
 ### D. Faixa de Valor da Transação (*Amount Category*)
 
@@ -86,7 +86,7 @@ Em 2025, transações de valor médio (*Medium*, **4,6%**) e baixo (*Low*, **3,9
 |**Baixo (*Low*)**|3,9%|25.839|1.405|5,4%|
 |**Alto (*High*)**|0,3%|2.949|2|0,1%|
 
-\---
+---
 
 ### E. Distribuição Geográfica (*Region*)
 
@@ -100,7 +100,7 @@ As regiões correspondem às macrorregiões brasileiras monitoradas no case (abr
 
 A região Sudeste é puxada por **São Paulo** (**5,49%**) e **Rio de Janeiro** (**5,47%**); **Belo Horizonte** tem **3,81%**, patamar próximo ao do Sul.
 
-\---
+---
 
 ## 3\. Modelo Preditivo
 
@@ -139,7 +139,7 @@ Em vez de aplicar um bloqueio binário único sobre todos os **2.347 alertas** d
 |**De `0,60` a `0,79`**|884|2,0%|70,9%|**Biometria / Revisão Analítica** (validação facial/biométrica)|
 |**`0,80` ou mais**|203|0,5%|83,8%|**Bloqueio Preventivo Imediato**|
 
-\---
+---
 
 ## 4\. Recomendações Estratégicas e Limitações
 
