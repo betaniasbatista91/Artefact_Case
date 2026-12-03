@@ -1,0 +1,160 @@
+# Fraud Detection and Predictive Analysis (2025 – Jan/2026)
+ 
+**Candidate:** Betania Batista · **Role:** Intern Data Scientist Brazil
+ 
+## 1. Executive Summary
+ 
+This project analyzes the historical fraud patterns of **2025** and classifies the transactions of **January 2026** (threshold `0.30`), to identify behavioral, time, merchant and geographic risk segments that support preventive strategies and risk-scoring rules.
+ 
+| Indicator | Historical base (2025) | Jan/2026 (model, threshold 0.30) |
+|---|:---:|:---:|
+| **Total transactions** | 523,525 | 44,451 |
+| **Real frauds** | 20,485 (3.9%) | no label |
+| **Model alerts (threshold 0.30)** | — | 2,347 (5.3%) |
+| **Estimated fraud (sum of probabilities)** | — | ≈1,747 (3.9%) |
+ 
+### Fair comparison: Jan/2025 × Jan/2026
+ 
+Estimated fraud for Jan/2026 (≈3.9%) is in line with 2025. For Jan/2025 the model estimated 1,737 frauds against 1,659 real ones, an overestimation of about 5%. There is no sign of a relevant drop or increase.
+ 
+| Indicator | Jan/2025 | Jan/2026 |
+|---|:---:|:---:|
+| **Transactions** | 44,463 | 44,451 |
+| **Real frauds** | 1,659 (3.7%) | no label |
+| **Model alerts** | 2,287 | 2,352 |
+| **Estimated fraud (sum of prob.)** | 1,737 | 1,751 |
+ 
+*Note: the values in this table come from a model trained without January 2025, so that both months are compared fairly (both predicted by a model that has not seen them). They therefore differ slightly from the summary above (2,347 alerts; ≈1,747 estimated frauds), which uses the final model trained on all of 2025 and is the one that generates the classified file and the dashboard.*
+ 
+---
+ 
+## 2. Main Risk Factors and Findings
+ 
+### A. Device Status
+ 
+Device familiarity is a relevant risk signal, but it does not explain fraud on its own:
+ 
+- **2025:** transactions on a new device had a fraud rate of **12.9%**, more than 6 times the **2.1%** of known devices. Still, a large share of the real 2025 fraud (**45%**, or **9,286** of **20,485**) happened on known devices.
+- **Jan/2026 (threshold 0.30):** new devices had **17.9%** of transactions with an alert (**1,314** alerts; **56.0%** of all alerts), against **2.8%** on known devices (**1,033** alerts; **44.0%** of all alerts).
+| Device status | Fraud rate 2025 | % of transactions with alert, Jan/2026 | Alerts Jan/2026 | % of all alerts Jan/2026 |
+|---|:---:|:---:|:---:|:---:|
+| **New device** | 12.9% | 17.9% | 1,314 | 56.0% |
+| **Known device** | 2.1% | 2.8% | 1,033 | 44.0% |
+ 
+---
+ 
+### B. Shift and Hour of the Transaction
+ 
+Fraud is concentrated at night, followed by the afternoon:
+ 
+| Shift | Fraud rate 2025 | % of transactions with alert, Jan/2026 |
+|---|:---:|:---:|
+| **Night** | 10.2% | 12.2% |
+| **Afternoon** | 3.4% | 5.4% |
+| **Early morning** | 1.3% | 2.2% |
+| **Morning** | 0.7% | 1.3% |
+ 
+Within the night shift, fraud is concentrated at **22h–23h** (**63.3%** of fraud in **8.3%** of transactions). On new devices, the fraud rate in those hours reaches about **60%**.
+ 
+| Time window (2025) | % of transactions | % of fraud | Fraud rate |
+|---|:---:|:---:|:---:|
+| **22h–23h** | 8.3% | 63.3% | 29.7% |
+| **12h–14h** | 12.5% | 21.7% | 6.8% |
+| **9h–11h and 15h–19h** | 33.3% | 0 frauds | 0.0% |
+ 
+---
+ 
+### C. Merchant Type
+ 
+**Fuel** and **Food & Beverage** lead the fraud rates in 2025 and the share of transactions with an alert in January 2026:
+ 
+| Merchant type | Fraud rate 2025 | % of transactions with alert, Jan/2026 |
+|---|:---:|:---:|
+| **Fuel** | 7.5% | 12.2% |
+| **Food & Beverage** | 6.6% | 9.6% |
+| **E-commerce** | 3.1% | 3.6% |
+| **Retail** | 2.5% | 3.2% |
+| **Supermarket** | 2.4% | 2.5% |
+| **Pharmacy** | 2.3% | 3.0% |
+ 
+---
+ 
+### D. Transaction Amount Category
+ 
+In 2025, medium-amount transactions (**4.6%**) and low-amount ones (**3.9%**) had higher fraud rates than high-amount ones (**0.3%**). One hypothesis, to be validated with the fraud team, is that high amounts have stronger prior controls or that card testing happens with smaller purchases. For January 2026, the classified base shows:
+ 
+| Amount category | Fraud rate 2025 | Transactions Jan/2026 | Alerts Jan/2026 | % of transactions with alert |
+|---|:---:|:---:|:---:|:---:|
+| **Medium** | 4.6% | 15,663 | 940 | 6.0% |
+| **Low** | 3.9% | 25,839 | 1,405 | 5.4% |
+| **High** | 0.3% | 2,949 | 2 | 0.1% |
+ 
+---
+ 
+### E. Geographic Distribution
+ 
+The regions are the Brazilian macro-regions monitored in the case (covering São Paulo, Rio de Janeiro, Belo Horizonte, Curitiba, Porto Alegre, Recife and Salvador), with the highest incidence in the **Southeast**:
+ 
+| Region | Fraud rate 2025 | % of transactions with alert, Jan/2026 |
+|---|:---:|:---:|
+| **Southeast** | 4.9% | 6.9% |
+| **South** | 3.7% | 5.0% |
+| **Northeast** | 2.6% | 3.1% |
+ 
+The Southeast is driven by **São Paulo** (**5.49%**) and **Rio de Janeiro** (**5.47%**); **Belo Horizonte** has **3.81%**, close to the South.
+ 
+---
+ 
+## 3. Predictive Model
+ 
+**Algorithm:** `HistGradientBoostingClassifier` (`scikit-learn`).
+ 
+**Features used:** `valor_transacao`, `hour`, `new_device`, `tipo_estabelecimento`, `cidade`, `device_type`.
+ 
+**Features left out:** `temperatura_celsius` and `score_interno` (almost equal averages for fraud and non-fraud: `23.7` vs. `24.0 °C`; `499.3` vs. `500.4`); `turno`, `valor_categoria` and `cidade_regiao` (grouped versions of hour, amount and city); `nome_cliente` and `codigo_postal` (identifiers); `nome_estabelecimento` (more detailed version of the merchant type).
+ 
+**Time-based validation:** train on Jan–Sep/2025, test on Oct–Dec/2025.
+ 
+| Metric (test, Oct–Dec/2025) | Value |
+|---|:---:|
+| **ROC-AUC** | 0.969 |
+| **PR-AUC** | 0.642 (random model: 0.043) |
+| **Precision (threshold 0.30)** | 0.58 |
+| **Recall (threshold 0.30)** | 0.67 |
+| **F1 (threshold 0.30)** | 0.62 |
+| **% of transactions with alert** | 5.0% |
+ 
+**Most important features:** `hour` > `tipo_estabelecimento` > `new_device` > `cidade` > `valor_transacao` > `device_type`.
+ 
+### Threshold choice (`0.30`) and decision ladder
+ 
+**Why `0.30`:** it is the threshold with the highest **F1** (`0.62`), the best balance between catching fraud (*recall* `0.67`) and avoiding unnecessary alerts (*precision* `0.58`). Threshold `0.20` had a total estimated cost about 3% lower (`82,476` vs. `85,349`), but would raise alerts from `5.0%` to `7.4%` of transactions (`+48%`), overloading the review team and blocking more legitimate customers, which are exactly the two problems described in the case.
+ 
+- **Cost assumption:** the cost of `10` per false alarm is hypothetical; with the company's real costs, the threshold should be recalibrated.
+#### Decision policy by probability band (`0.30` | `0.60` | `0.80`)
+ 
+Instead of applying a single binary block to all **2,347 alerts** of January 2026, we propose a progressive ladder based on `fraud_probability`, applying friction proportional to risk:
+ 
+| Probability band (`fraud_probability`) | Transactions Jan/2026 | % of base | Average probability | Operational action |
+|---|:---:|:---:|:---:|---|
+| **Below `0.30`** | 42,104 | 94.7% | 1.1% | **Direct approval** (no friction) |
+| **`0.30` to `0.59`** | 1,260 | 2.8% | 39.6% | **Light authentication** (OTP / token / push) |
+| **`0.60` to `0.79`** | 884 | 2.0% | 70.9% | **Biometrics / analyst review** (facial/biometric validation) |
+| **`0.80` or more** | 203 | 0.5% | 83.8% | **Immediate preventive block** |
+ 
+*Note: the "direct approval" band (below 0.30) has low risk, but not zero risk. Since the model catches about 67% of frauds (recall 0.67), roughly 1 in every 3 real frauds still falls below the threshold and would be approved. This is why anomaly monitoring should be kept even in this band, and thresholds recalibrated periodically.*
+ 
+---
+ 
+## 4. Strategic Recommendations and Limitations
+ 
+### Strategic Recommendations
+ 
+- **Stronger authentication on new devices:** require MFA or biometric validation on transactions started on a *new device*, with extra attention at night and especially at **22h–23h**.
+- **Dynamic rules for high-risk segments:** apply velocity controls and real-time risk scoring to *Fuel* and *Food & Beverage*, prioritizing the **Southeast** (especially **São Paulo** and **Rio de Janeiro**).
+- **Monitoring of low and medium amounts:** keep anomaly detection on the *Low* and *Medium* bands. One hypothesis, to be validated with the fraud team, is that these bands concentrate card/account testing with lower friction.
+### Limitations and Next Steps
+ 
+- **No confirmed label in Jan/2026:** the January 2026 results reflect model alerts and probabilities, without later chargeback confirmation in the base.
+- **Financial calibration and continuous monitoring:** thresholds (`0.30` | `0.60` | `0.80`) should be calibrated with the real operating costs, with monthly drift monitoring and periodic retraining of the model.
+---
