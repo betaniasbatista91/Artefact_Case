@@ -108,9 +108,9 @@ A região Sudeste é puxada por **São Paulo** (**5,49%**) e **Rio de Janeiro** 
 
 **Algoritmo:** `HistGradientBoostingClassifier` (`scikit-learn`).
 
-**Variáveis usadas:** `valor\\\_transacao`, `hora`, `novo\\\_disp`, `tipo\\\_estabelecimento`, `cidade`, `device\\\_type`.
+**Variáveis usadas:** `valor_transacao`, `hora`, `novo_disp`, `tipo_estabelecimento`, `cidade`, `device_type`.
 
-**Variáveis excluídas:** `temperatura\\\_celsius` e `score\\\_interno` (médias quase iguais entre fraude e não fraude: `23,7` vs. `24,0 °C`; `499,3` vs. `500,4`); `turno`, `valor\\\_categoria` e `cidade\\\_regiao` (versões agrupadas de hora, valor e cidade); `nome\\\_cliente` e `codigo\\\_postal` (identificadores); `nome\\\_estabelecimento` (detalha o tipo).
+**Variáveis excluídas:** `temperatura_celsius` e `score_interno` (médias quase iguais entre fraude e não fraude: `23,7` vs. `24,0 °C`; `499,3` vs. `500,4`); `turno`, `valor_categoria` e `cidade_regiao` (versões agrupadas de hora, valor e cidade); `nome_cliente` e `codigo_postal` (identificadores); `nome_estabelecimento` (detalha o tipo).
 
 **Validação por tempo:** treino jan–set/2025, teste out–dez/2025.
 
@@ -123,18 +123,18 @@ A região Sudeste é puxada por **São Paulo** (**5,49%**) e **Rio de Janeiro** 
 |**F1 (limiar 0,30)**|0,62|
 |**% de transações com alerta**|5,0%|
 
-**Variáveis mais importantes:** `hora` > `tipo\\\_estabelecimento` > `novo\\\_disp` > `cidade` > `valor\\\_transacao` > `device\\\_type`.
+**Variáveis mais importantes:** `hora` > `tipo_estabelecimento` > `novo_disp` > `cidade` > `valor_transacao` > `device_type`.
 
 ### Escolha do Limiar (`0,30`) e Régua de Decisão
 
-* **Por que `0,30` como corte de alerta:** é o limiar com maior **F1** (`0,62`), entregando o melhor equilíbrio entre pegar fraudes (*recall* `0,67`) e não alarmar à toa (*precisão* `0,58`). O limiar `0,20` teve custo total estimado \~3% menor (`82.476` vs. `85.349`), mas aumentaria os alertas de `5,0%` para `7,4%` das transações (`+48%`), sobrecarregando a equipe de análise e bloqueando mais clientes legítimos — exatamente os dois problemas citados no case.
+**Por que `0,30` como corte de alerta:** é o limiar com maior **F1** (`0,62`), entregando o melhor equilíbrio entre pegar fraudes (*recall* `0,67`) e não alarmar à toa (*precisão* `0,58`). O limiar `0,20` teve custo total estimado ~3% menor (`82.476` vs. `85.349`), mas aumentaria os alertas de `5,0%` para `7,4%` das transações (`+48%`), sobrecarregando a equipe de análise e bloqueando mais clientes legítimos — exatamente os dois problemas citados no case.
 * **Premissa de custo:** o custo de `10` por falso alarme é uma premissa hipotética; com custos reais da empresa, o limiar deve ser recalibrado.
 
 #### Política de Decisão por Faixa de Probabilidade (`0,30` | `0,60` | `0,80`)
 
-Em vez de aplicar um bloqueio binário único sobre todos os **2.347 alertas** de janeiro/2026, propomos uma régua progressiva baseada em `proba\\\_fraude` para aplicar fricção proporcional ao risco:
+Em vez de aplicar um bloqueio binário único sobre todos os **2.347 alertas** de janeiro/2026, propomos uma régua progressiva baseada em `prob_fraude` para aplicar fricção proporcional ao risco:
 
-|Faixa de Probabilidade (`proba\\\_fraude`)|Transações Jan/2026|% da Base|Risco Médio|Ação Operacional|
+|Faixa de Probabilidade (`probab_fraude`)|Transações Jan/2026|% da Base|Risco Médio|Ação Operacional|
 |-|:-:|:-:|:-:|-|
 |**Abaixo de `0,30`**|42.104|94,7%|1,1%|**Aprovação Direta** (sem atrito)|
 |**De `0,30` a `0,59`**|1.260|2,8%|39,6%|**Autenticação Leve** (OTP / token / push)|
